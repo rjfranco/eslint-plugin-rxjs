@@ -4,7 +4,7 @@
     "url": "https://github.com/cartant/eslint-plugin-rxjs/issues"
   },
   "dependencies": {
-    "@typescript-eslint/experimental-utils": "^5.0.0",
+    "@typescript-eslint/utils": "^8.0.0",
     "common-tags": "^1.8.0",
     "decamelize": "^5.0.0",
     "eslint-etc": "^5.1.0",
@@ -17,14 +17,17 @@
   "description": "ESLint rules for RxJS",
   "devDependencies": {
     "@cartant/eslint-config": "^3.0.0",
+    "@eslint/eslintrc": "^3.0.0",
+    "@eslint/js": "^9.0.0",
     "@types/chai": "^4.2.0",
     "@types/common-tags": "^1.8.0",
-    "@types/eslint": "^8.0.0",
+    "@types/eslint": "^9.0.0",
     "@types/mocha": "^9.0.0",
     "@types/node": "^18.0.0",
-    "@typescript-eslint/parser": "^5.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
     "chai": "^4.2.0",
-    "eslint": "^8.0.0",
+    "eslint": "^9.0.0",
     "husky": "^8.0.0",
     "lint-staged": "^13.0.0",
     "mocha": "^9.0.0",
@@ -32,7 +35,7 @@
     "rimraf": "^3.0.0",
     "rxjs": "^7.0.0",
     "ts-node": "^10.0.0",
-    "typescript": "~4.7.4"
+    "typescript": "~5.5.0"
   },
   "files": [
     "dist",
@@ -53,8 +56,8 @@
   "name": "eslint-plugin-rxjs",
   "optionalDependencies": {},
   "peerDependencies": {
-    "eslint": "^8.0.0",
-    "typescript": ">=4.0.0"
+    "eslint": "^8.0.0 || ^9.0.0",
+    "typescript": ">=4.8.4"
   },
   "private": false,
   "publishConfig": {
