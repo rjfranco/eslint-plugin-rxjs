@@ -3,12 +3,12 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
+import { TSESTree as es } from "@typescript-eslint/utils";
 import {
   getParserServices,
   getTypeServices,
   isMemberExpression,
-} from "eslint-etc";
+} from "../utils";
 import * as tsutils from "tsutils";
 import { couldBeType, isReferenceType, isUnionType } from "tsutils-etc";
 import * as ts from "typescript";
@@ -19,7 +19,6 @@ const rule = ruleCreator({
   meta: {
     docs: {
       description: "Forbids unsafe optional `next` calls.",
-      recommended: "error",
     },
     fixable: undefined,
     hasSuggestions: false,

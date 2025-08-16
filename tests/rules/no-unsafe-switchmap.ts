@@ -4,9 +4,8 @@
  */
 
 import { stripIndent } from "common-tags";
-import { fromFixture } from "eslint-etc";
+import { fromFixture, ruleTester } from "../utils";
 import rule = require("../../source/rules/no-unsafe-switchmap");
-import { ruleTester } from "../utils";
 
 const setup = stripIndent`
   import { EMPTY, Observable, of } from "rxjs";

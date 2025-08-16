@@ -7,7 +7,7 @@ import {
   AST_NODE_TYPES,
   TSESLint as eslint,
   TSESTree as es,
-} from "@typescript-eslint/experimental-utils";
+} from "@typescript-eslint/utils";
 import {
   getTypeServices,
   hasTypeAnnotation,
@@ -17,7 +17,7 @@ import {
   isMemberExpression,
   isObjectExpression,
   isProperty,
-} from "eslint-etc";
+} from "../utils";
 import { ruleCreator } from "../utils";
 
 function isParenthesised(
@@ -46,7 +46,6 @@ const rule = ruleCreator({
     docs: {
       description:
         "Forbids implicit `any` error parameters in `catchError` operators.",
-      recommended: "error",
       suggestion: true,
     },
     fixable: "code",

@@ -4,9 +4,8 @@
  */
 
 import { stripIndent } from "common-tags";
-import { fromFixture } from "eslint-etc";
+import { fromFixture, ruleTester } from "../utils";
 import rule = require("../../source/rules/macro");
-import { ruleTester } from "../utils";
 
 ruleTester({ types: true }).run("macro", rule, {
   valid: [

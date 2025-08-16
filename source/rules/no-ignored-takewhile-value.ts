@@ -3,13 +3,13 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
+import { TSESTree as es } from "@typescript-eslint/utils";
 import {
   isArrayPattern,
   isIdentifier,
   isImport,
   isObjectPattern,
-} from "eslint-etc";
+} from "../utils";
 import { ruleCreator } from "../utils";
 
 const rule = ruleCreator({
@@ -17,7 +17,6 @@ const rule = ruleCreator({
   meta: {
     docs: {
       description: "Forbids ignoring the value within `takeWhile`.",
-      recommended: "error",
     },
     fixable: undefined,
     hasSuggestions: false,

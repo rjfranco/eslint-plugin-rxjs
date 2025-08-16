@@ -3,8 +3,8 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
-import { getParent, getTypeServices } from "eslint-etc";
+import { TSESTree as es } from "@typescript-eslint/utils";
+import { getParent, getTypeServices } from "../utils";
 import { ruleCreator } from "../utils";
 
 const rule = ruleCreator({
@@ -12,7 +12,6 @@ const rule = ruleCreator({
   meta: {
     docs: {
       description: "Forbids ignoring the subscription returned by `subscribe`.",
-      recommended: false,
     },
     fixable: undefined,
     hasSuggestions: false,

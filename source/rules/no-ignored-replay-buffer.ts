@@ -3,8 +3,8 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
-import { getParent } from "eslint-etc";
+import { TSESTree as es } from "@typescript-eslint/utils";
+import { getParent } from "../utils";
 import { ruleCreator } from "../utils";
 
 const rule = ruleCreator({
@@ -13,7 +13,6 @@ const rule = ruleCreator({
     docs: {
       description:
         "Forbids using `ReplaySubject`, `publishReplay` or `shareReplay` without specifying the buffer size.",
-      recommended: "error",
     },
     fixable: undefined,
     hasSuggestions: false,

@@ -3,12 +3,12 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
+import { TSESTree as es } from "@typescript-eslint/utils";
 import {
   getTypeServices,
   isArrowFunctionExpression,
   isFunctionExpression,
-} from "eslint-etc";
+} from "../utils";
 import { ruleCreator } from "../utils";
 
 const rule = ruleCreator({
@@ -17,7 +17,6 @@ const rule = ruleCreator({
     docs: {
       description:
         "Forbids observables not composed from the `repeatWhen` or `retryWhen` notifier.",
-      recommended: "error",
     },
     fixable: undefined,
     hasSuggestions: false,

@@ -3,9 +3,9 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
+import { TSESTree as es } from "@typescript-eslint/utils";
 import { stripIndent } from "common-tags";
-import { getTypeServices, isCallExpression, isIdentifier } from "eslint-etc";
+import { getTypeServices, isCallExpression, isIdentifier } from "../utils";
 import ts from "typescript";
 import { defaultObservable } from "../constants";
 import { ruleCreator } from "../utils";
@@ -14,16 +14,15 @@ function isTypeReference(type: ts.Type): type is ts.TypeReference {
   return Boolean((type as any).target);
 }
 
-const defaultOptions: readonly {
+type DefaultOptions = readonly {
   observable?: string;
-}[] = [];
+}[];
 
 const rule = ruleCreator({
   defaultOptions: [],
   meta: {
     docs: {
       description: "Forbids effects and epics that re-emit filtered actions.",
-      recommended: false,
     },
     fixable: undefined,
     hasSuggestions: false,
@@ -45,7 +44,7 @@ const rule = ruleCreator({
     type: "problem",
   },
   name: "no-cyclic-action",
-  create: (context, unused: typeof defaultOptions) => {
+  create: (context, _unused: DefaultOptions) => {
     const [config = {}] = context.options;
     const { observable = defaultObservable } = config;
     const observableRegExp = new RegExp(observable);

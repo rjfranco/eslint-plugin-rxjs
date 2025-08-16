@@ -6,7 +6,7 @@
 import {
   TSESLint as eslint,
   TSESTree as es,
-} from "@typescript-eslint/experimental-utils";
+} from "@typescript-eslint/utils";
 import { ruleCreator } from "../utils";
 
 const rule = ruleCreator({
@@ -14,7 +14,6 @@ const rule = ruleCreator({
   meta: {
     docs: {
       description: "Enforces the use of the RxJS Tools Babel macro.",
-      recommended: false,
     },
     fixable: "code",
     hasSuggestions: false,
@@ -32,7 +31,6 @@ const rule = ruleCreator({
 
     function fix(fixer: eslint.RuleFixer) {
       return fixer.insertTextBefore(
-        /* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
         program!,
         `import "babel-plugin-rxjs-tools/macro";\n`
       );
@@ -53,7 +51,7 @@ const rule = ruleCreator({
         });
       },
       "ImportDeclaration[source.value='babel-plugin-rxjs-tools/macro']": (
-        node: es.ImportDeclaration
+        _node: es.ImportDeclaration
       ) => {
         hasMacroImport = true;
       },

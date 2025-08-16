@@ -4,9 +4,8 @@
  */
 
 import { stripIndent } from "common-tags";
-import { fromFixture } from "eslint-etc";
+import { fromFixture, ruleTester } from "../utils";
 import rule = require("../../source/rules/no-finnish");
-import { ruleTester } from "../utils";
 
 ruleTester({ types: true }).run("no-finnish", rule, {
   valid: [

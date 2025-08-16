@@ -4,9 +4,8 @@
  */
 
 import { stripIndent } from "common-tags";
-import { fromFixture } from "eslint-etc";
+import { fromFixture, ruleTester } from "../utils";
 import rule = require("../../source/rules/no-tap");
-import { ruleTester } from "../utils";
 
 ruleTester({ types: false }).run("no-tap", rule, {
   valid: [

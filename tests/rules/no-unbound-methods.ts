@@ -5,9 +5,8 @@
 
 import { TSESLint as eslint } from "@typescript-eslint/experimental-utils";
 import { stripIndent } from "common-tags";
-import { fromFixture } from "eslint-etc";
+import { fromFixture, ruleTester } from "../utils";
 import rule = require("../../source/rules/no-unbound-methods");
-import { ruleTester } from "../utils";
 
 interface Tests {
   valid: (string | eslint.ValidTestCase<any>)[];

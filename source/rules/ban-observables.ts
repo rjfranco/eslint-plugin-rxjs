@@ -3,7 +3,7 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
+import { TSESTree as es } from "@typescript-eslint/utils";
 import { stripIndent } from "common-tags";
 import { ruleCreator } from "../utils";
 
@@ -14,7 +14,6 @@ const rule = ruleCreator({
   meta: {
     docs: {
       description: "Forbids the use of banned observables.",
-      recommended: false,
     },
     fixable: undefined,
     hasSuggestions: false,

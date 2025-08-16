@@ -3,7 +3,7 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
+import { TSESTree as es } from "@typescript-eslint/utils";
 import { ruleCreator } from "../utils";
 
 const defaultOptions: readonly {
@@ -15,7 +15,6 @@ const rule = ruleCreator({
   meta: {
     docs: {
       description: "Forbids using the `shareReplay` operator.",
-      recommended: "error",
     },
     fixable: undefined,
     hasSuggestions: false,

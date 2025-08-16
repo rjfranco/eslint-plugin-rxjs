@@ -6,13 +6,13 @@
 import {
   TSESTree as es,
   TSESLint as eslint,
-} from "@typescript-eslint/experimental-utils";
+} from "@typescript-eslint/utils";
 import {
   getTypeServices,
   isArrowFunctionExpression,
   isFunctionExpression,
   isMemberExpression,
-} from "eslint-etc";
+} from "../utils";
 import { ruleCreator } from "../utils";
 
 const defaultOptions: readonly {
@@ -25,7 +25,6 @@ const rule = ruleCreator({
     docs: {
       description:
         "Forbids the passing separate handlers to `subscribe` and `tap`.",
-      recommended: false,
     },
     fixable: "code",
     hasSuggestions: true,

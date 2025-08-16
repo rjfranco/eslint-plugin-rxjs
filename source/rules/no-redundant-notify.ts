@@ -6,7 +6,7 @@
 import {
   TSESLint as eslint,
   TSESTree as es,
-} from "@typescript-eslint/experimental-utils";
+} from "@typescript-eslint/utils";
 import {
   getParent,
   getTypeServices,
@@ -15,7 +15,7 @@ import {
   isIdentifier,
   isMemberExpression,
   isProgram,
-} from "eslint-etc";
+} from "../utils";
 import { ruleCreator } from "../utils";
 
 const rule = ruleCreator({
@@ -24,7 +24,6 @@ const rule = ruleCreator({
     docs: {
       description:
         "Forbids redundant notifications from completed or errored observables.",
-      recommended: "error",
     },
     fixable: undefined,
     hasSuggestions: false,

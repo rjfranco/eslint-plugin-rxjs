@@ -3,14 +3,14 @@
  * can be found in the LICENSE file at https://github.com/cartant/eslint-plugin-rxjs
  */
 
-import { TSESTree as es } from "@typescript-eslint/experimental-utils";
+import { TSESTree as es } from "@typescript-eslint/utils";
 import {
   findParent,
   getLoc,
   getParent,
   getParserServices,
   getTypeServices,
-} from "eslint-etc";
+} from "../utils";
 import { ruleCreator } from "../utils";
 
 const defaultOptions: readonly {
@@ -29,7 +29,6 @@ const rule = ruleCreator({
   meta: {
     docs: {
       description: "Enforces the use of Finnish notation.",
-      recommended: false,
     },
     fixable: undefined,
     hasSuggestions: false,

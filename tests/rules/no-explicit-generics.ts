@@ -4,9 +4,8 @@
  */
 
 import { stripIndent } from "common-tags";
-import { fromFixture } from "eslint-etc";
+import { fromFixture, ruleTester } from "../utils";
 import rule = require("../../source/rules/no-explicit-generics");
-import { ruleTester } from "../utils";
 
 ruleTester({ types: false }).run("no-explicit-generics", rule, {
   valid: [

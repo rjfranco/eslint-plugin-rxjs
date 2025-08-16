@@ -6,7 +6,7 @@
 import {
   TSESTree as es,
   TSESLint as eslint,
-} from "@typescript-eslint/experimental-utils";
+} from "@typescript-eslint/utils";
 import { ruleCreator } from "../utils";
 
 const rule = ruleCreator({
@@ -14,7 +14,6 @@ const rule = ruleCreator({
   meta: {
     docs: {
       description: "Forbids the importation of internals.",
-      recommended: "error",
     },
     fixable: "code",
     hasSuggestions: true,

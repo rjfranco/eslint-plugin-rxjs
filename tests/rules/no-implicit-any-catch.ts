@@ -4,9 +4,8 @@
  */
 
 import { stripIndent } from "common-tags";
-import { fromFixture } from "eslint-etc";
+import { fromFixture, ruleTester } from "../utils";
 import rule = require("../../source/rules/no-implicit-any-catch");
-import { ruleTester } from "../utils";
 
 ruleTester({ types: true }).run("no-implicit-any-catch", rule, {
   valid: [
