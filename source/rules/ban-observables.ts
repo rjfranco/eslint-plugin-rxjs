@@ -67,7 +67,8 @@ const rule = ruleCreator({
         node: es.ImportSpecifier
       ) => {
         const identifier = node.imported;
-        const failure = getFailure(identifier.name);
+        const name = identifier.type === "Identifier" ? identifier.name : identifier.value;
+        const failure = getFailure(name);
         if (failure) {
           context.report({
             ...failure,

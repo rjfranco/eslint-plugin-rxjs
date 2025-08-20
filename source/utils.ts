@@ -98,11 +98,45 @@ export function getTypeServices(context: TSESLint.RuleContext<any, any>) {
     });
   }
 
+  function couldBeFunction(node: TSESTree.Node): boolean {
+    const tsNode = parserServices.esTreeNodeToTSNodeMap.get(node);
+    const type = checker.getTypeAtLocation(tsNode);
+    return checker.getSignaturesOfType(type, ts.SignatureKind.Call).length > 0;
+  }
+
+  function couldBeSubject(node: TSESTree.Node): boolean {
+    return couldBeType(node, /^(Subject|BehaviorSubject|ReplaySubject|AsyncSubject)$/);
+  }
+
+  function couldBeBehaviorSubject(node: TSESTree.Node): boolean {
+    return couldBeType(node, "BehaviorSubject");
+  }
+
+  function couldBeSubscription(node: TSESTree.Node): boolean {
+    return couldBeType(node, "Subscription");
+  }
+
+  function couldBeMonoTypeOperatorFunction(node: TSESTree.Node): boolean {
+    return couldBeType(node, "MonoTypeOperatorFunction");
+  }
+
+  function getType(node: TSESTree.Node): ts.Type {
+    const tsNode = parserServices.esTreeNodeToTSNodeMap.get(node);
+    return checker.getTypeAtLocation(tsNode);
+  }
+
   return {
     couldBeType,
     couldBeObservable,
     couldReturnObservable,
-    couldReturnType
+    couldReturnType,
+    couldBeFunction,
+    couldBeSubject,
+    couldBeBehaviorSubject,
+    couldBeSubscription,
+    couldBeMonoTypeOperatorFunction,
+    getType,
+    typeChecker: checker
   };
 }
 
@@ -184,4 +218,28 @@ export function isProgram(node: TSESTree.Node): node is TSESTree.Program {
 
 export function isProperty(node: TSESTree.Node): node is TSESTree.Property {
   return node.type === TSESTree.AST_NODE_TYPES.Property;
+}
+
+// Check if a scope has an import
+export function isScopeImport(scope: any, name: string, source: RegExp): boolean {
+  // This is a simplified implementation - may need to be more robust
+  const sourceCode = scope.sourceCode;
+  if (!sourceCode) return false;
+  
+  // Look through all variable definitions in the scope
+  for (const variable of scope.variables || []) {
+    for (const def of variable.defs || []) {
+      if (def.type === "ImportBinding" && def.node && def.node.source) {
+        const sourceValue = def.node.source.value;
+        if (source.test(sourceValue) && def.node.specifiers) {
+          for (const spec of def.node.specifiers) {
+            if (spec.type === "ImportSpecifier" && spec.imported.name === name) {
+              return true;
+            }
+          }
+        }
+      }
+    }
+  }
+  return false;
 }

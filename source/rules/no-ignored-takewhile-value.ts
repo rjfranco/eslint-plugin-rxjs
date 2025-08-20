@@ -7,7 +7,7 @@ import { TSESTree as es } from "@typescript-eslint/utils";
 import {
   isArrayPattern,
   isIdentifier,
-  isImport,
+  isScopeImport,
   isObjectPattern,
 } from "../utils";
 import { ruleCreator } from "../utils";
@@ -32,7 +32,7 @@ const rule = ruleCreator({
       expression: es.ArrowFunctionExpression | es.FunctionExpression
     ) {
       const scope = context.getScope();
-      if (!isImport(scope, "takeWhile", /^rxjs\/?/)) {
+      if (!isScopeImport(scope, "takeWhile", /^rxjs\/?/)) {
         return;
       }
       let ignored = true;

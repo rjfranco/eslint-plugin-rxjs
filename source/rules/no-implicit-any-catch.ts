@@ -46,7 +46,6 @@ const rule = ruleCreator({
     docs: {
       description:
         "Forbids implicit `any` error parameters in `catchError` operators.",
-      suggestion: true,
     },
     fixable: "code",
     hasSuggestions: true,
@@ -86,7 +85,7 @@ const rule = ruleCreator({
         if (!param) {
           return;
         }
-        if (hasTypeAnnotation(param)) {
+        if (hasTypeAnnotation(param) && "typeAnnotation" in param && param.typeAnnotation) {
           const { typeAnnotation } = param;
           const {
             typeAnnotation: { type },
