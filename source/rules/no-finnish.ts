@@ -40,7 +40,7 @@ const rule = ruleCreator({
         const tsNode = esTreeNodeToTSNodeMap.get(nameNode);
         if (/[$]+$/.test(tsNode.getText())) {
           context.report({
-            loc: getLoc(tsNode),
+            loc: getLoc(nameNode),
             messageId: "forbidden",
           });
         }

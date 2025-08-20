@@ -7,7 +7,7 @@ import { TSESTree as es } from "@typescript-eslint/utils";
 import { stripIndent } from "common-tags";
 import { ruleCreator } from "../utils";
 
-const defaultOptions: readonly Record<string, boolean | string>[] = [];
+const defaultOptions: Record<string, boolean | string>[] = [];
 
 const rule = ruleCreator({
   defaultOptions,
@@ -31,7 +31,7 @@ const rule = ruleCreator({
     type: "problem",
   },
   name: "ban-operators",
-  create: (context, unused: typeof defaultOptions) => {
+  create: (context, unused: readonly Record<string, boolean | string>[]) => {
     let bans: { explanation: string; regExp: RegExp }[] = [];
 
     const [config] = context.options;

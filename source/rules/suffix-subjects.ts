@@ -94,7 +94,7 @@ const rule = ruleCreator({
         }
         context.report({
           data: { suffix },
-          loc: getLoc(tsNode),
+          loc: getLoc(nameNode),
           messageId: "forbidden",
         });
       }

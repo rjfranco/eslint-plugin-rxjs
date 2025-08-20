@@ -114,13 +114,13 @@ const rule = ruleCreator({
         ? () => {}
         : () =>
             context.report({
-              loc: getLoc(tsNode),
+              loc: getLoc(nameNode),
               messageId: "shouldBeFinnish",
             });
       const shouldNotBeFinnish = hasFinnish
         ? () =>
             context.report({
-              loc: getLoc(tsNode),
+              loc: getLoc(nameNode),
               messageId: "shouldNotBeFinnish",
             })
         : () => {};

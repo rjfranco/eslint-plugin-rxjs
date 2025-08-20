@@ -157,11 +157,20 @@ export function isObjectExpression(node: TSESTree.Node): node is TSESTree.Object
 }
 
 // Additional utility functions
-export function findParent(node: TSESTree.Node, predicate: (node: TSESTree.Node) => boolean): TSESTree.Node | undefined {
+export function findParent(node: TSESTree.Node, predicate: (node: TSESTree.Node) => boolean): TSESTree.Node | undefined;
+export function findParent(node: TSESTree.Node, ...types: string[]): TSESTree.Node | undefined;
+export function findParent(node: TSESTree.Node, predicateOrType: ((node: TSESTree.Node) => boolean) | string, ...types: string[]): TSESTree.Node | undefined {
   let current = node.parent;
   while (current) {
-    if (predicate(current)) {
-      return current;
+    if (typeof predicateOrType === 'function') {
+      if (predicateOrType(current)) {
+        return current;
+      }
+    } else {
+      const allTypes = [predicateOrType, ...types];
+      if (allTypes.includes(current.type)) {
+        return current;
+      }
     }
     current = current.parent;
   }

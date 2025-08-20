@@ -36,7 +36,7 @@ function isParenthesised(
   );
 }
 
-const defaultOptions: readonly {
+const defaultOptions: {
   allowExplicitAny?: boolean;
 }[] = [];
 
@@ -70,7 +70,7 @@ const rule = ruleCreator({
     type: "suggestion",
   },
   name: "no-implicit-any-catch",
-  create: (context, unused: typeof defaultOptions) => {
+  create: (context, unused: readonly { allowExplicitAny?: boolean }[]) => {
     const [config = {}] = context.options;
     const { allowExplicitAny = false } = config;
     const { couldBeObservable } = getTypeServices(context);
